@@ -1,63 +1,50 @@
 # IntelliCheck
 
-**Explainable document-similarity screening for plagiarism review and content comparison.**
+An explainable document-similarity baseline for content comparison and plagiarism-review workflows.
 
-IntelliCheck is a lightweight, transparent NLP project that compares two text samples using token overlap and sequence similarity. It is designed as a foundation for an academic-integrity workflow where a reviewer can inspect the evidence instead of relying on an opaque score.
+## Case study
 
-## Why this project
+**Problem:** A similarity score should support human review rather than pretend to make an academic-integrity decision on its own.
 
-Similarity tools are most useful when they explain *why* two documents look similar. IntelliCheck separates the scoring layer from the human-review decision and keeps the baseline dependency-free so the algorithm is easy to audit.
+**Approach:** IntelliCheck normalizes each input into a token set, computes Jaccard overlap, and compares the original strings with `SequenceMatcher`. The two scores remain separate so a reviewer can see vocabulary overlap and character-level similarity.
 
-## Features
-
-- Normalized token extraction for case and punctuation differences.
-- Jaccard similarity for shared vocabulary.
-- SequenceMatcher score for character-level structure.
-- Dependency-free Python demo.
-- Clear extension points for sentence embeddings, highlighted matches and batch CSV analysis.
+**Result:** The project is dependency-free, easy to audit, and ready for extensions such as highlighted matching spans, semantic embeddings, and batch reports.
 
 ## How it works
 
-1. Normalize each document into comparable tokens.
-2. Calculate vocabulary overlap with Jaccard similarity.
-3. Compare the original strings with sequence matching.
-4. Present both scores for human interpretation.
+```text
+text A + text B → normalized tokens → Jaccard score
+                 └────────────────→ sequence score
+```
 
-## Quick start
+## What is implemented
+
+- Case- and punctuation-tolerant token extraction.
+- Jaccard vocabulary-overlap score.
+- Character-sequence similarity score.
+- Dependency-free Python demo with sample inputs.
+- Clear separation between scoring and human interpretation.
+
+## Run it
 
 ```bash
 python3 app.py
 ```
 
-## Example output
+## Engineering decisions
 
-```text
-IntelliCheck demo
-{'jaccard': 50.0, 'sequence': 82.35}
-```
+- **Two signals instead of one:** vocabulary overlap and sequence similarity answer different questions.
+- **No opaque dependency:** the baseline can be inspected and tested with the standard library.
+- **Human review stays in the loop:** a high score is evidence for review, not proof of misconduct.
 
-## Project structure
+## Limitations and next steps
 
-```text
-app.py        # dependency-free comparison demo
-README.md     # project documentation
-```
+The baseline does not understand paraphrases, citations, common phrases, or document structure. Next steps include semantic embeddings, highlighted spans, folder-level batch analysis, and exportable audit reports.
 
-## Roadmap
-
-- Add sentence-transformer embeddings for semantic matching.
-- Highlight matching spans in an HTML report.
-- Add batch processing for a folder of documents.
-- Add a reviewer dashboard with exportable audit trails.
-
-## Limitations
-
-A similarity score is not proof of plagiarism. Common phrases, citations and legitimate collaboration can produce high overlap. This demo is for educational and portfolio use only.
-
-## Tech stack
+## Stack
 
 Python 3 · standard library · NLP fundamentals
 
 ## Author
 
-Built by **Tallal Kiani** as part of an AI and software-development portfolio.
+Built by **Kiani Tallal**.
